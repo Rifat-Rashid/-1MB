@@ -5,4 +5,5 @@ gradlew text eol=lf
 *.jar binary
 *.apk binary
 web/index.html linguist-generated
+web/src/shaders.h linguist-generated
 android/app/src/main/cpp/shaders.h linguist-generated

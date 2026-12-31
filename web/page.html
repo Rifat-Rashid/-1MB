@@ -6,64 +6,42 @@
 <title>Small Haul</title>
 <meta name="description" content="Drive a small loaded truck along a forest trail that never ends, through sun, rain, snow, mist and a foggy night.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222b22'/%3E%3Cpath d='M5 20v-6h14l3-4h3l2 5v5z' fill='%23e0a51c'/%3E%3Ccircle cx='10.500' cy='21' r='3.500' fill='%23f2efe4'/%3E%3Ccircle cx='22' cy='21' r='3.500' fill='%23f2efe4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #161a15; }
+body { box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; }
+p { position: relative; margin: 30vh auto 0; max-width: 30em; color: #f4f0e4; font: 17px/1.45 sans-serif; text-align: center; }
+</style>
 </head>
-<body data-mode="load">
-<canvas aria-label="A small yellow truck with a loaded roof rack on a forest trail"></canvas>
-
-<div id="wait" role="status"><p>Packing the truck</p><b><i></i></b></div>
-
-<header>
-  <div id="load"><ul id="pips" aria-label="Load still aboard"></ul><span id="clock">0 m</span></div>
-  <div id="tools">
-    <div id="skies" role="group" aria-label="Weather">
-      <button data-sky="sun" title="Sunshine (1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/></svg><span>Sun</span></button>
-      <button data-sky="rain" title="Rain (2)"><svg viewBox="0 0 24 24"><path d="M7 14.500a4 4 0 0 1 .4-8A5.200 5.200 0 0 1 17.300 8a3.300 3.300 0 0 1-.3 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3"/></svg><span>Rain</span></button>
-      <button data-sky="snow" title="Snow (3)"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/></svg><span>Snow</span></button>
-      <button data-sky="mist" title="Mist (4)"><svg viewBox="0 0 24 24"><path d="M4 8h11M18 8h2M4 12h3M10 12h10M4 16h9M16 16h4"/></svg><span>Mist</span></button>
-      <button data-sky="night" title="Foggy night (5)"><svg viewBox="0 0 24 24"><path d="M18.200 11.800A7 7 0 1 1 10.700 3.500a5.600 5.600 0 0 0 7.500 8.300zM3 20.500h8M14 20.500h7"/></svg><span>Night</span></button>
-      <button data-sky="auto" title="Changeable: sun, rain and snow in turn (6)"><svg viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 0 1-13.300 4.700M4.500 12a7.500 7.500 0 0 1 13.300-4.700M18.200 3.500v4h-4M5.800 20.500v-4h4"/></svg><span>Changing</span></button>
-    </div>
-    <div id="side">
-      <button id="ear" aria-label="Sound on" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="wave" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a7.800 7.800 0 0 1 0 11"/><path class="cross" d="m15.500 9.500 5 5M20.500 9.500l-5 5"/></svg></button>
-      <div id="torch" role="slider" tabindex="0" aria-label="Headlights" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" title="Headlights: slide up or down, tap for off and on"><svg viewBox="0 0 24 24"><path d="M7.500 3.500h9v3.200L14 10.500v10h-4v-10L7.500 6.700zM7.500 6.700h9M12 13.500v2"/></svg><i></i><b></b></div>
-      <button id="gear" aria-label="Settings" aria-expanded="false" aria-controls="panel" title="Settings"><svg viewBox="0 0 24 24"><path d="M9.9 5.3L10.2 2.9L13.8 2.9L14.1 5.3L15.3 5.8L17.2 4.3L19.7 6.8L18.2 8.7L18.7 9.9L21.1 10.2L21.1 13.8L18.7 14.1L18.2 15.3L19.7 17.2L17.2 19.7L15.3 18.2L14.1 18.7L13.8 21.1L10.2 21.1L9.9 18.7L8.7 18.2L6.8 19.7L4.3 17.2L5.8 15.3L5.3 14.1L2.9 13.8L2.9 10.2L5.3 9.9L5.8 8.7L4.3 6.8L6.8 4.3L8.7 5.8z"/><circle cx="12" cy="12" r="2.900"/></svg></button>
-      <div id="panel" role="group" aria-label="Settings" hidden>
-        <label><span>Show FPS</span><input id="count" type="checkbox" role="switch"></label>
-        <label><span>Draw distance</span><output id="reach">1×</output><input id="deep" type="range" min="1" max="5" step="0.25" value="1"></label>
-        <label><span>Background blur</span><output id="stop">f/2.8</output><input id="soft" type="range" min="0" max="7" step="1" value="5"></label>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main id="title">
-  <h1>Small Haul</h1>
-  <button id="go">Drive</button>
-</main>
-
-<p id="note" aria-live="polite"></p>
-<p id="hint"><span class="desk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to drive, <kbd>Shift</kbd> to hurry. Grab the truck to rock it on its springs, drag beside it to look round</span><span class="hand">Thumb on the ring, push to drive. Grab the truck to rock it</span></p>
-<button id="help" hidden>Set it upright<kbd>R</kbd></button>
-<div id="stick" aria-hidden="true"><svg><path fill-rule="evenodd"/></svg></div>
-<div id="trail"><i id="way"></i></div>
-<p id="fps" aria-hidden="true" hidden></p>
-<p id="fail" role="alert"></p>
-
-<script src="js/core.js"></script>
-<script src="js/world.js"></script>
-<script src="js/weather.js"></script>
-<script src="js/crew.js"></script>
-<script src="js/scans.js"></script>
-<script src="js/tyre.js"></script>
-<script src="js/leaves.js"></script>
-<script src="js/truck.js"></script>
-<script src="js/gfx.js"></script>
-<script src="js/models.js"></script>
-<script src="js/shaders.js"></script>
-<script src="js/stage.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/stick.js"></script>
-<script src="js/game.js"></script>
+<body>
+<canvas role="application" aria-label="A small yellow truck with a loaded roof rack on a forest trail. Drive with W A S D or the arrow keys. 1 to 6 change the weather, M the sound, R sets the truck upright."></canvas>
+<script>
+// The whole game is in the two long lines below: a program in WebAssembly, made from C++, and the bit of
+// JavaScript that connects it with this page. Both are packed as in a zip file, and unpacked here.
+const unpack = async text => {
+  const packed = Uint8Array.from(atob(text), c => c.charCodeAt(0));
+  return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+};
+const sorry = e => {
+  console.error(e);
+  if (document.querySelector('p')) return;
+  const p = document.body.appendChild(document.createElement('p'));
+  p.textContent = 'The game cannot run here. ' + (e.message || e);
+};
+addEventListener('error', e => sorry(e.error || e));
+addEventListener('unhandledrejection', e => sorry(e.reason));
+var Module = {};
+(async () => {
+  const [wasm, script] = await Promise.all([unpack(PROGRAM), unpack(SCRIPT)]);
+  Module.wasm = await WebAssembly.compile(wasm);
+  Module.instantiateWasm = (imports, ready) => {
+    WebAssembly.instantiate(Module.wasm, imports).then(it => ready(it, Module.wasm)).catch(sorry);
+    return {};
+  };
+  const s = document.createElement('script');
+  s.textContent = new TextDecoder().decode(script);
+  document.body.append(s);
+})().catch(sorry);
+</script>
 </body>
 </html>

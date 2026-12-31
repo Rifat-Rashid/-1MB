@@ -6,7 +6,7 @@ trail that never ends.  Get as far as you can before the roof is empty.
 
 The whole game is smaller than 1 MB.  Yes, all of it.
 
-    web/            the browser version.  JavaScript + WebGL 2
+    web/            the browser version.  C++ compiled to WebAssembly + WebGL 2
                     (open web/index.html, there is nothing to install)
     android/        the Android version.  C++ + OpenGL ES 3.0
     SmallHaul.apk   the Android version, ready to install
@@ -56,8 +56,8 @@ The whole game is smaller than 1 MB.  Yes, all of it.
 
 The numbers first:
 
-    browser version, one file, not minified      445,077 bytes
-    the same, gzipped by a web server            139,595 bytes
+    browser version, web/index.html              343,428 bytes
+    the same, gzipped by a web server            258,368 bytes
     Android version, SmallHaul.apk               479,455 bytes
 
 There is no trick.  The game ships no data, only the code that makes the
@@ -81,21 +81,42 @@ data.
   6. NO ENGINE AND NO LIBRARIES.  The game talks to WebGL or OpenGL ES
      directly.  You only carry what you use.
 
+  7. EVERY SHADER LINE IS STORED ONCE.  Many shaders share the same lines.
+     A shader is kept as a list of line numbers.  About 180 KB of text
+     became 49 KB.
+
+  8. COMPILER SWITCHES.  Link-time optimization, and unused functions
+     removed.  Code that runs only now and then is built for size instead of
+     speed.
+
+Browser only:
+
+  9. ONE PAGE, PACKED LIKE A ZIP FILE.  The C++ becomes 620 KB of
+     WebAssembly, which packs down to 242 KB.  It sits in the page as text,
+     and the browser unpacks it by itself.
+
+ 10. ONE PROGRAM, THREE JOBS.  The same 620 KB run the game, lay the trail
+     ahead on the other cores, and make the sound.  No second copy is sent.
+
+ 11. ONLY 43 KB OF JAVASCRIPT.  A program in WebAssembly cannot touch the
+     page, so a little JavaScript hands it the canvas, the fingers and the
+     clock.
+
 Android only:
 
-  7. NO JAVA OR KOTLIN CODE.  Android can start a C++ library by itself
+ 12. NO JAVA OR KOTLIN CODE.  Android can start a C++ library by itself
      (NativeActivity).  The build tools still add the Kotlin library unless
      you tell them not to.  Telling them saved about 2 MB.
 
-  8. EVERY SHADER LINE IS STORED ONCE.  Many shaders share the same lines.
-     A shader is kept as a list of line numbers.  184 KB of text became
-     49 KB.
+ 13. THE LIBRARY IS PACKED inside the APK: 1033 KB becomes 470 KB.
 
-  9. COMPILER SWITCHES.  Link-time optimization, unused functions removed,
-     equal functions merged.  Code that runs only once, at the start, is
-     built for size instead of speed.
+Where the bytes go in web/index.html (packed, then written as text):
 
- 10. THE LIBRARY IS PACKED inside the APK: 1033 KB becomes 470 KB.
+    the game itself (C++ and shaders)     323,256
+    JavaScript                             17,484
+    the page round them                     2,688
+                                          -------
+    total                                 343,428
 
 Where the bytes go in SmallHaul.apk:
 
