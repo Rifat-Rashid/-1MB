@@ -17,10 +17,10 @@ The whole game is smaller than 1 MB.  Yes, all of it.
 <img src="pics/rain-phone-1.jpg" width="49%" alt="Rain, Android version"> <img src="pics/rain-phone-2.jpg" width="49%" alt="Rain, Android version, load coming off">
 
 
-1. FEATURES
------------
+1\. FEATURES
+------------
 
-THE TRUCK
+### THE TRUCK
 
   * Four sprung wheels.  Grab the truck and rock it, the load rocks too.
   * Every tire is 150 separate blocks of rubber.  Each block is squeezed and
@@ -29,21 +29,21 @@ THE TRUCK
   * Water drags at the truck and lifts it.
   * Metallic paint that mirrors the sky and the trees.  There is an interior.
 
-THE TRAIL
+### THE TRAIL
 
   * Made up while you drive.  Bends, climbs, ruts, roots, rocks, mud holes,
     brooks and puddles.  No end, and no loading after the start.
   * Leaves stay where they land until a tire moves them.
   * Roof empty?  You get a new trail.
 
-THE WEATHER
+### THE WEATHER
 
   * Sun, rain, snow, mist and foggy night, or let it change by itself.
   * The ground is slower than the sky.  Rain fills the hollows first.  Snow
     has to settle, then melt, then the earth has to dry.
   * The truck gets wet, muddy and snowed on.
 
-THE REST
+### THE REST
 
   * Touch: put a thumb down and push.  Push further and you go faster.
   * Keyboard: WASD or arrows, Shift to hurry, 1-6 weather, M sound.
@@ -51,8 +51,8 @@ THE REST
     and background blur.
 
 
-2. HOW IT GOT THIS SMALL
-------------------------
+2\. HOW IT GOT THIS SMALL
+-------------------------
 
 The numbers first:
 
