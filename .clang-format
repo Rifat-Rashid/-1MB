@@ -1,0 +1,15 @@
+BasedOnStyle: Google
+ColumnLimit: 110
+IndentWidth: 2
+SortIncludes: Never
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Never
+AllowShortLambdasOnASingleLine: All
+SeparateDefinitionBlocks: Always
+---
+Language: Cpp
+---
+Language: JavaScript
+JavaScriptQuotes: Leave
