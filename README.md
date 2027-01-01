@@ -56,12 +56,13 @@ The whole game is smaller than 1 MB.  Yes, all of it.
 
 The numbers first:
 
-    browser version, web/index.html              343,428 bytes
-    the same, gzipped by a web server            258,368 bytes
-    Android version, SmallHaul.apk               479,455 bytes
+    browser version, web/index.html              343,624 bytes
+    the same, gzipped by a web server            258,460 bytes
+    Android version, SmallHaul.apk               495,172 bytes
 
 There is no trick.  The game ships no data, only the code that makes the
-data.
+data.  The one exception is the icon of the Android version, a picture of
+15 KB.
 
   1. NO PICTURES.  Soil, leaf litter, rock and bark are drawn by the graphics
      card when the game starts.  It drops thousands of leaves, needles and
@@ -92,7 +93,7 @@ data.
 Browser only:
 
   9. ONE PAGE, PACKED LIKE A ZIP FILE.  The C++ becomes 620 KB of
-     WebAssembly, which packs down to 242 KB.  It sits in the page as text,
+     WebAssembly, which packs down to 243 KB.  It sits in the page as text,
      and the browser unpacks it by itself.
 
  10. ONE PROGRAM, THREE JOBS.  The same 620 KB run the game, lay the trail
@@ -112,15 +113,16 @@ Android only:
 
 Where the bytes go in web/index.html (packed, then written as text):
 
-    the game itself (C++ and shaders)     323,256
+    the game itself (C++ and shaders)     323,452
     JavaScript                             17,484
     the page round them                     2,688
                                           -------
-    total                                 343,428
+    total                                 343,624
 
 Where the bytes go in SmallHaul.apk:
 
-    the game itself (C++ and shaders)     469,533
-    everything else                         9,922
+    the game itself (C++ and shaders)     469,534
+    the icon                               15,468
+    everything else                        10,170
                                           -------
-    total                                 479,455
+    total                                 495,172

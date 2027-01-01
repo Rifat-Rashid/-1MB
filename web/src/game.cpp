@@ -352,13 +352,22 @@ void Game::camera(double dt) {
   }
   V.k = drive ? approach(V.k, 1, dt / 2.2) : 0;
   const double s = smooth(0, 1, V.k);
-  V.turn += dt * (hud.still ? 0 : .06);
   const bool tall = hud.H > hud.W;
-  // title: low and close behind, a little to the right. drive: farther back and higher
-  const double yaw = lerp(.27 + std::sin(V.turn) * .04, .20, s) + V.head + V.yaw,
-               pitch = clamp(lerp(.15, .235, s) + V.pitch, .03, 1.35),
-               dist =
-                   lerp(tall ? .98 * std::max(1., .7 * hud.H / hud.W) : 1.2, tall ? 2.03 : 1.72, s) * V.zoom;
+  // The title: the eye swings slowly round the back of the truck, from a little left of straight behind to a
+  // little right of it, and back. On its way it comes nearer while the lens grows wider, so the truck only
+  // swells a little and the wood behind it draws away. drive: farther back and higher, with a steady lens.
+  if (!hud.still) V.turn += dt * TAU / 22;
+  const double swing = std::cos(V.turn), near = std::pow((tall ? 1 + swing : 1 - swing) / 2, 1.8),
+               lens = tall ? 1.35 : 1, stands = tall ? .98 * std::max(1., .7 * hud.H / hud.W) : 1.2,
+               title = tall ? lerp(1.32, 1.03, near) : lerp(1.80, 1.525, near), tail = .22,
+               swell = lerp(.97, 1.07, near),
+               open =
+                   2 *
+                   std::atan(std::tan(13 * PI / 180 * lens) * (stands - tail) / ((title - tail) * swell)) /
+                   lens;  // tail: from the middle of the truck to its back, which is what fills the picture
+  const double yaw = lerp(.085 + .15 * swing, .20, s) + V.head + V.yaw,
+               pitch = clamp(lerp(tall ? lerp(.12, .19, near) : .15, .235, s) + V.pitch, .03, 1.35),
+               dist = lerp(title, tall ? 2.03 : 1.72, s) * V.zoom;
   const V3 look{V.at.x, V.at.y + lerp(tall ? .085 : .058, .092, s), V.at.z},
       f{std::cos(V.head), 0, -std::sin(V.head)},
       D{std::cos(yaw) * std::cos(pitch), -std::sin(pitch), -std::sin(yaw) * std::cos(pitch)},
@@ -394,7 +403,7 @@ void Game::camera(double dt) {
   const V3 sight = norm(at - eye);
   const double along = std::abs(dot(sight, b.X()));
   V.rush = approach(V.rush, drive ? smooth(.7, 1.7, hyp2(b.v.x, b.v.z)) : 0, dt * 1.6);
-  cam = {eye, at, (26 + 4 * V.rush) * PI / 180,
+  cam = {eye, at, lerp(open, (26 + 4 * V.rush) * PI / 180, s),
          std::max(.2, dot(V3{p.x, p.y + .01, p.z} - eye, sight) - .04 - .09 * along), lerp(.10, .20, along)};
   seen = true;
 }

@@ -2,6 +2,7 @@
 *.bat text eol=crlf
 gradlew text eol=lf
 *.jpg binary
+*.webp binary
 *.jar binary
 *.apk binary
 web/index.html linguist-generated
